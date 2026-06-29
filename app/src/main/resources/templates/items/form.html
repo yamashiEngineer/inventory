@@ -12,8 +12,8 @@
         
         <div class="mb-3">
             <label for="product_name" class="form-label">商品名</label>
-            <input type="text" th:field="*{product_name}" class="form-control" th:errorclass="is-invalid" id="product_name">
-            <div class="invalid-feedback" th:if="${#fields.hasErrors('product_name')}" th:errors="*{product_name}">エラーメッセージ</div>
+            <input type="text" th:field="*{productName}" class="form-control" th:errorclass="is-invalid" id="product_name">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}">エラーメッセージ</div>
         </div>
 
         <div class="mb-3">
@@ -30,8 +30,8 @@
 
         <div class="mb-3">
             <label for="stock_quantity" class="form-label">在庫数</label>
-            <input type="number" th:field="*{stock_quantity}" class="form-control" th:errorclass="is-invalid" id="stock_quantity">
-            <div class="invalid-feedback" th:if="${#fields.hasErrors('stock_quantity')}" th:errors="*{stock_quantity}">エラーメッセージ</div>
+            <input type="number" th:field="*{stockQuantity}" class="form-control" th:errorclass="is-invalid" id="stock_quantity">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}">エラーメッセージ</div>
         </div>
 
         <div class="mt-4">

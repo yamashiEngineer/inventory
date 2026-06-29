@@ -21,7 +21,7 @@ public class Item {
 
     @NotBlank(message = "商品名は必須入力です")
     @Size(max = 100, message = "名称は100文字以内で入力してください")
-    private String product_name;
+    private String productName;
 
     @NotBlank(message = "カテゴリは必須です")
     @Size(max = 50, message = "カテゴリは50文字以内で入力してください")
@@ -33,7 +33,7 @@ public class Item {
 
     @NotNull(message = "在庫数は必須入力です")
     @Min(value = 0, message = "0以上の数値を入力してください")
-    private Integer stock_quantity;
+    private Integer stockQuantity;
 
-    private LocalDateTime updated_at;
+    private LocalDateTime updatedAt;
 }

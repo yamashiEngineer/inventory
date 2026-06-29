@@ -5,16 +5,14 @@ import com.example.demo.repository.ItemRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ItemService {
 
     private final ItemRepository itemRepository;
-
-    public ItemService(ItemRepository itemRepository) {
-        this.itemRepository = itemRepository;
-    }
 
     public List<Item> findAll() {
         return itemRepository.findAllByOrderByIdDesc();
@@ -23,6 +21,18 @@ public class ItemService {
     public Item findById(Long id) {
         return itemRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("指定されたデータ（ID: " + id + "）が見つかりません。"));
+    }
+
+    /**
+     * 商品名とカテゴリによる部分一致検索（未入力時は全件取得）
+     */
+    public List<Item> searchProducts(String productName, String category) {
+        // nullが送られてきた場合は空文字""に変換（SQL側で LIKE '%%' となり全件ヒットする）
+        String nameParam = (productName == null) ? "" : productName;
+        String categoryParam = (category == null) ? "" : category;
+
+        // 宣言した小文字の変数（インスタンス）からメソッドを呼び出す
+        return itemRepository.findByProductNameContainingAndCategoryContaining(nameParam, categoryParam);
     }
 
     @Transactional

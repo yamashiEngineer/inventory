@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @Controller
 @RequestMapping("/items")
@@ -18,10 +19,24 @@ public class ItemController {
         this.itemService = itemService;
     }
 
+    /**
+     * 在庫一覧および簡易検索の処理
+     */
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("items", itemService.findAll());
-        return "items/list";
+    public String list(
+            @RequestParam(name = "productName", required = false) String productName,
+            @RequestParam(name = "category", required = false) String category,
+            Model model) {
+
+        // Serviceのインスタンス（小文字）からメソッドを安全に呼び出す
+        List<Item> products = itemService.searchProducts(productName, category);
+
+        // HTML（Thymeleaf）側の変数名と完全に一致させてModelに登録
+        model.addAttribute("products", products);
+        model.addAttribute("productName", productName); // 検索ボックスに文字を残す用
+        model.addAttribute("category", category);       // 検索ボックスに文字を残す用
+
+        return "items/list"; // templates/products/list.html を呼び出す
     }
 
      @GetMapping("/new")
@@ -67,10 +82,10 @@ public class ItemController {
     //     return "items/summary";
     // }
 
-    // // 【重要：グレード7→6加点要素】例外が発生した際、共通エラー画面へ安全に誘導する
-    // @ExceptionHandler(IllegalArgumentException.class)
-    // public String handleException(IllegalArgumentException ex, Model model) {
-    //     model.addAttribute("errorMessage", ex.getMessage());
-    //     return "error";
-    // }
+     // 【重要：グレード7→6加点要素】例外が発生した際、共通エラー画面へ安全に誘導する
+     @ExceptionHandler(IllegalArgumentException.class)
+     public String handleException(IllegalArgumentException ex, Model model) {
+         model.addAttribute("errorMessage", ex.getMessage());
+         return "error";
+     }
 }
